@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerState.h"
+#include "Data/SpecialElimData.h"
 #include "ShooterPlayerState.generated.h"
 
 /**
@@ -52,6 +53,10 @@ public:
 	// 客户端RPC - 特殊击杀
 	UFUNCTION(Client, Reliable)
 	void Client_SpecialElim(const ESpecialElimType& SpecialElim /*特殊击杀*/, int32 SequentialElimCount /*连续击杀计数*/, int32 StreakCount /*连杀计数*/, int32 ElimScore /*实际得分*/);
+
+	// 特殊击杀数据资产
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "FPS|SpecialElims")
+	TObjectPtr<USpecialElimData> SpecialElimData;
 
 private:
 	

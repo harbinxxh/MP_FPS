@@ -2,6 +2,8 @@
 
 
 #include "Player/ShooterPlayerState.h"
+#include "UI/Elims/SpecialElim.h"
+
 
 AShooterPlayerState::AShooterPlayerState()
 {
@@ -148,5 +150,18 @@ void AShooterPlayerState::Client_ScoredElim_Implementation(int32 ElimScore)
  */
 void AShooterPlayerState::Client_LostTheLead_Implementation()
 {
-	// TOD0: Show the client that they've lost the lead. 向客户显示他们已经失去了领先者
+	// Show the client that they've lost the lead. 
+	// 向客户显示他们已经失去了领先者
+	ensure(IsValid(SpecialElimData));
+	FSpecialElimInfo& ElimMessageInfo = SpecialElimData->SpecialElimInfo.FindChecked(ESpecialElimType::LostTheLead);
+
+	if (IsValid(SpecialElimWidgetClass))
+	{
+		USpecialElim* ElimWidget = CreateWidget<USpecialElim>(GetPlayerController(), SpecialElimWidgetClass);
+		if (IsValid(ElimWidget))
+		{
+			ElimWidget->InitializeWidget(ElimMessageInfo.ElimMessage, ElimMessageInfo.ElimIcon);
+			ElimWidget->AddToViewport();
+		}
+	}
 }

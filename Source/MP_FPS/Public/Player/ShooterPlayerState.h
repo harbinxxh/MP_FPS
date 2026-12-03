@@ -7,6 +7,8 @@
 #include "Data/SpecialElimData.h"
 #include "ShooterPlayerState.generated.h"
 
+class USpecialElim;
+
 /**
  * 玩家状态：负责保存玩家得分相关的数据，比如当前得分，是否领先、特殊击杀等等
  * 保存在游戏过程中持续追踪的信息
@@ -57,6 +59,10 @@ public:
 	// 特殊击杀数据资产
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "FPS|SpecialElims")
 	TObjectPtr<USpecialElimData> SpecialElimData;
+
+	// 特殊击杀 WidgetClass
+	UPROPERTY(EditDefaultsOnly, Category = "FPS|SpecialElims")
+	TSubclassOf<USpecialElim> SpecialElimWidgetClass;
 
 private:
 	

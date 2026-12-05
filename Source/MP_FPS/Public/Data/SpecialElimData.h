@@ -26,7 +26,7 @@ struct FSpecialElimInfo
 
 	// 连续击杀数
 	UPROPERTY(BlueprintReadOnly)
-	int32 SequentialElimcount = 0;
+	int32 SequentialElimCount = 0;
 
 	// 击杀数
 	UPROPERTY(BlueprintReadOnly)

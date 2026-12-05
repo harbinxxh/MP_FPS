@@ -64,6 +64,10 @@ public:
 	UPROPERTY(EditDefaultsOnly, Category = "FPS|SpecialElims")
 	TSubclassOf<USpecialElim> SpecialElimWidgetClass;
 
+	// 击杀定时器显示时间
+	UPROPERTY(EditDefaultsOnly, Category = "FPS|SpecialElims")
+	float ElimDisplayTime;
+
 private:
 	
 	int32 ScoredElims;		// 击杀数
@@ -85,4 +89,16 @@ private:
 
 	// 解码函数：解码特殊击杀位掩码-找出特殊击杀类型对应的位已经被置位
 	TArray<ESpecialElimType> DecodeElimBitmask(ESpecialElimType ElimTypeBitmask);
+
+	// 处理下一个特殊击杀消息
+	void ProcessNextSpecialElim();
+
+	// 显示特殊击杀
+	void ShowSpecialElim(const FSpecialElimInfo& ElimMessageInfo);
+
+	// 消息队列 - 特殊击杀消息队列
+	TQueue<FSpecialElimInfo> SpecialElimQueue;
+
+	// 是否处理队列
+	bool bIsProcessingQueue;
 };

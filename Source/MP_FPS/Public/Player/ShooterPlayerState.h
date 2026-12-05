@@ -9,6 +9,10 @@
 
 class USpecialElim;
 
+// (分数变动时) 广播分数
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FScoreChanged, int32, NewScore);
+
+
 /**
  * 玩家状态：负责保存玩家得分相关的数据，比如当前得分，是否领先、特殊击杀等等
  * 保存在游戏过程中持续追踪的信息
@@ -21,6 +25,10 @@ class MP_FPS_API AShooterPlayerState : public APlayerState
 public:
 
 	AShooterPlayerState();
+
+	// 广播分数 - 分数改变就广播
+	UPROPERTY(BlueprintAssignable)
+	FScoreChanged OnScoreChanged;
 
 	// 击杀数
 	void AddScoredElim();

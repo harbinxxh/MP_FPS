@@ -15,6 +15,13 @@ AShooterPlayerController::AShooterPlayerController()
 	bPawnAlive = true;
 }
 
+void AShooterPlayerController::OnRep_PlayerState()
+{
+	Super::OnRep_PlayerState();
+	// 广播
+	OnPlayerStateReplicated.Broadcast();
+}
+
 void AShooterPlayerController::BeginPlay()
 {
 	Super::BeginPlay();

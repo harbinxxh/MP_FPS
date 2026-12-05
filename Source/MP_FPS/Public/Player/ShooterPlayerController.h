@@ -10,6 +10,9 @@ class UInputMappingContext;
 class UInputAction;
 struct FInputActionValue;
 
+// (玩家状态复制完成时) 广播玩家状态委托，仅在客户端上生效
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FPlayerStateReplicated);
+
 /**
  * 
  */
@@ -19,6 +22,13 @@ class MP_FPS_API AShooterPlayerController : public APlayerController
 	GENERATED_BODY()
 public:
 	AShooterPlayerController();
+
+	// 广播玩家复制状态委托
+	UPROPERTY(BlueprintAssignable)
+	FPlayerStateReplicated OnPlayerStateReplicated;
+
+	// 玩家状态复制通知函数-客户端自动触发
+	virtual void OnRep_PlayerState() override;
 
 	// Pawn 死亡状态
 	bool bPawnAlive;

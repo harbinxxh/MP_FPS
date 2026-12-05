@@ -82,4 +82,7 @@ private:
 	
 	// 注意，我们的射手玩家状态应该保持一个指向最后攻击者的指针，每当我们被击败时，我想保存指向消灭我们的对象的指针
 	TWeakObjectPtr<APlayerState> LastAttacker;
+
+	// 解码函数：解码特殊击杀位掩码-找出特殊击杀类型对应的位已经被置位
+	TArray<ESpecialElimType> DecodeElimBitmask(ESpecialElimType ElimTypeBitmask);
 };
